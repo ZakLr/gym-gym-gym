@@ -34,8 +34,7 @@ const copy = {
     },
     hero: {
       eyebrow: "Premium sports nutrition for Algeria",
-      title:
-        "Original quality products with the best service.",
+      title: "Original quality products with the best service.",
       text: "Shop real whey proteins, mass gainers, and recovery essentials with clear product positioning, local trust signals, and a buying experience tailored to Algerian shoppers.",
       ctaShop: "Shop products",
       ctaArticles: "Read articles",
@@ -170,8 +169,7 @@ const copy = {
     },
     hero: {
       eyebrow: "Nutrition sportive premium pour l’Algérie",
-      title:
-        "Produits Originaux de qualité avec un meilleur service",
+      title: "Produits Originaux de qualité avec un meilleur service",
       text: "Découvrez des whey, gainers et produits de récupération avec une présentation claire, rassurante et adaptée aux acheteurs algériens.",
       ctaShop: "Voir les produits",
       ctaArticles: "Lire les articles",
@@ -307,8 +305,7 @@ const copy = {
     },
     hero: {
       eyebrow: "تغذية رياضية مميزة للجزائر",
-      title:
-        "منتجات أصلية ذات جودة عالية مع أفضل خدمة.",
+      title: "منتجات أصلية ذات جودة عالية مع أفضل خدمة.",
       text: "اكتشف بروتينات الواي والجينر ومنتجات الاستشفاء مع عرض واضح، وعناصر ثقة محلية، وتجربة شراء تناسب المشترين في الجزائر.",
       ctaShop: "تسوق المنتجات",
       ctaArticles: "اقرأ المقالات",
@@ -429,7 +426,6 @@ const copy = {
     },
   },
 };
-
 const StoreContext = createContext(null);
 
 const normalizeText = (value) =>
@@ -455,7 +451,7 @@ function SectionHeading({ eyebrow, title, description, align = "center" }) {
       className={`mx-auto max-w-3xl ${align === "right" ? "text-right" : "text-center"}`}
     >
       {eyebrow ? (
-        <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#f2e01d]/80">
+        <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#bf2802]/80">
           {eyebrow}
         </p>
       ) : null}
@@ -475,10 +471,10 @@ function ProductCard({ product, lang, onAdd }) {
   return (
     <motion.article
       whileHover={{ y: -8 }}
-      className="flex h-full flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl"
+      className="flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl sm:rounded-[2rem]"
     >
       {/* Responsive Image Height: smaller on mobile, fixed on desktop */}
-      <div className="relative h-48 sm:h-64 shrink-0 overflow-hidden">
+      <div className="relative h-40 shrink-0 overflow-hidden sm:h-64">
         <img
           src={product.image}
           alt={getLocalized(product.name, lang)}
@@ -487,29 +483,29 @@ function ProductCard({ product, lang, onAdd }) {
         <div className="absolute inset-0 bg-gradient-to-t from-[#050b12] to-transparent opacity-60" />
       </div>
 
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
+      <div className="flex flex-1 flex-col p-3 sm:p-6">
         <div className="flex-1">
           {/* Responsive Title: text-lg on mobile, text-xl on sm+, text-2xl on lg+ */}
-          <h3 className="text-lg font-bold text-white sm:text-xl lg:text-2xl transition-colors group-hover:text-[#f2e01d]">
+          <h3 className="text-sm font-bold text-white sm:text-xl lg:text-2xl transition-colors group-hover:text-[#bf2802]">
             {getLocalized(product.name, lang)}
           </h3>
-          
+
           {/* Responsive Description: text-xs on mobile, text-sm on sm+ */}
-          <p className="mt-2 text-xs leading-relaxed text-slate-400 sm:mt-3 sm:text-sm">
+          <p className="mt-1.5 text-[0.72rem] leading-relaxed text-slate-400 sm:mt-3 sm:text-sm">
             {getLocalized(product.description, lang)}
           </p>
         </div>
 
         {/* BOTTOM ROW */}
-        <div className="mt-6 flex items-center justify-between border-t border-white/5 pt-5 sm:mt-8">
+        <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-3 sm:mt-8 sm:pt-5">
           {/* Responsive Price: Already has your sm:text-xl fix */}
-          <span className="text-md font-bold text-white sm:text-xl">
+          <span className="text-sm font-bold text-white sm:text-xl">
             {formatPrice(product.price, lang)}
           </span>
-          
+
           <button
             onClick={() => onAdd(product)}
-            className="rounded-xl bg-[#f2e01d] px-4 py-2 text-xs font-bold text-slate-950 transition-all hover:bg-lime-300 sm:px-6 sm:py-2.5 sm:text-sm active:scale-95"
+            className="rounded-xl bg-[#bf2802] px-3 py-1.5 text-[0.7rem] font-bold text-slate-950 transition-all hover:bg-lime-300 sm:px-6 sm:py-2.5 sm:text-sm active:scale-95"
           >
             {copy[lang].labels.add}
           </button>
@@ -622,24 +618,31 @@ function Layout() {
     <div
       dir={isRTL ? "rtl" : "ltr"}
       lang={language}
-      className="relative overflow-x-hidden bg-[#f2e01d] text-white"
+      className="relative overflow-x-hidden bg-[#bf2802] text-white w-full"
     >
       <div
-        className="pointer-events-none absolute inset-0 
+        className="pointer-events-none absolute inset-0 w-full
   /* Mobile: Lower Opacity Gradients */
-  bg-[radial-gradient(circle_at_top_left,rgba(156,143,2,0.4),_transparent_6%),radial-gradient(circle_at_top_right,rgba(34,211,238,0.05),_transparent_17%),linear-gradient(180deg,_#08111f_0%,_#050b12_100%)] 
+  bg-[radial-gradient(circle_at_top_left,#bf2802,_transparent_4%),radial-gradient(circle_at_top_right,black,_transparent_17%),linear-gradient(180deg,_#08111f_0%,_#050b12_100%)] 
   
   /* Desktop (md and up): Original Full Opacity */
-  md:bg-[radial-gradient(circle_at_top_left,#f2e01d,_transparent_9%),radial-gradient(circle_at_top_right,_rgba(34,211,238,0.14),_transparent_17%),linear-gradient(180deg,_#08111f_0%,_#050b12_100%)]"
+  md:bg-[radial-gradient(circle_at_top_left,#bf2802,_transparent_9%),radial-gradient(circle_at_top_right,_rgba(34,211,238,0.14),_transparent_17%),linear-gradient(180deg,_#08111f_0%,_#050b12_100%)]"
       />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.08),_transparent_60%)] opacity-60 blur-3xl" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.08),_transparent_60%)] opacity-60 blur-3xl w-full" />
 
       <div className="fixed top-0 z-40 w-full">
-        <header className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 border-b border-white/10 bg-[#06111d] px-6 py-4  lg:px-8">
-          <button onClick={() => navigate("/")} className="text-left">
-            <p className="text-sm font-semibold uppercase tracking-[0.5em] text-[#f2e01d]">
-              Adam NutriGym
-            </p>
+        <header className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 border-b border-white/10 bg-black/50 backdrop-blur-xl px-6 py-4  lg:px-8 rounded-b-3xl w-full">
+          <button
+            onClick={() => navigate("/")}
+            className="text-left outline-none"
+          >
+            <div className="flex items-center">
+              <img
+                src={logo}
+                alt="Alpha Nutrition DZ"
+                className="w-auto h-16 sm:h-20 md:h-24 lg:h-28 transition-all duration-300"
+              />
+            </div>
           </button>
           <nav className="hidden items-center gap-8 text-sm md:flex">
             <NavLink to="/" className={navClass} end>
@@ -714,7 +717,7 @@ function Layout() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.22 }}
-              className="border-b border-white/10 bg-[#06111d]/96 px-6 py-5 backdrop-blur-2xl md:hidden lg:px-8"
+              className="border-b border-white/10 bg-black/96 px-6 py-5 backdrop-blur-2xl md:hidden lg:px-8"
             >
               <form
                 onSubmit={(e) => {
@@ -798,7 +801,7 @@ function Layout() {
             >
               <div className="flex items-center justify-between gap-3">
                 <div className={isRTL ? "text-right" : ""}>
-                  <p className="text-xs uppercase tracking-[0.35em] text-[#f2e01d]/80">
+                  <p className="text-xs uppercase tracking-[0.35em] text-[#bf2802]/80">
                     {currentCopy.nav.cart}
                   </p>
                   <h3 className="mt-2 text-2xl font-semibold text-white">
@@ -887,7 +890,7 @@ function Layout() {
                     setCartOpen(false);
                     navigate("/checkout");
                   }}
-                  className="mt-5 w-full rounded-full bg-[#f2e01d] px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-lime-200"
+                  className="mt-5 w-full rounded-full bg-[#bf2802] px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-lime-200"
                 >
                   {currentCopy.cart.checkout}
                 </button>
@@ -901,7 +904,7 @@ function Layout() {
         <div className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
           <div className="grid gap-8 rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl lg:grid-cols-[1.1fr_0.9fr]">
             <div className={isRTL ? "text-right" : ""}>
-              <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#f2e01d]/80">
+              <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#bf2802]/80">
                 {currentCopy.footer.contactTitle}
               </p>
               <h3 className="mt-3 text-2xl font-semibold text-white">
@@ -942,8 +945,8 @@ function Layout() {
                 {currentCopy.footer.secondary}
               </p>
               <div className="mt-4 space-y-2 text-sm text-slate-400">
-                <div>Instagram: @adamnutrigym</div>
-                <div>Facebook: Adam NutriGym</div>
+                <div>Instagram: @alpha_nutrition_dz</div>
+                <div>Facebook: alpha nutrition dz</div>
                 <div>WhatsApp: +213 00 00 00 000</div>
               </div>
             </div>
@@ -953,7 +956,8 @@ function Layout() {
     </div>
   );
 }
-import gymguyPic from "./data/gym-guy.png";  
+import gymguyPic from "./data/hero-pic.png";
+import logo from "./data/logo.jpg";
 function HomePage() {
   const { language, currentCopy, isRTL, addToCart, setArticleSearch } =
     useStore();
@@ -1052,30 +1056,34 @@ function HomePage() {
     },
   ];
 
-    
   return (
-    <>
-      <section className="mx-auto mt-10 max-w-7xl px-4 pb-6 pt-4 sm:hidden mt-24">
-        <div className="min-h-[200px] overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 p-4 shadow-[0_30px_120px_rgba(0,0,0,0.45)] backdrop-blur-2xl">
-          <div className="rounded-[1.5rem] border border-white/10 bg-slate-950/40 p-4 min-h-[400px]">
-            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.45em] text-[#f2e01d]/80 ">
+    <div className="pt-20">
+      <section className="mx-auto  max-w-7xl px-3 pb-4 pt-3 sm:hidden">
+        <div className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/5 p-3 shadow-[0_20px_70px_rgba(0,0,0,0.32)] backdrop-blur-2xl">
+          <div className="rounded-[1.35rem] border border-white/10 bg-slate-950/40 p-3">
+            <p className="text-[0.58rem] font-semibold uppercase tracking-[0.4em] text-[#bf2802]">
               {currentCopy.hero.eyebrow}
             </p>
-            <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-white pt-4 pb-2 text-center">
+            <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-white text-center">
               {currentCopy.hero.title}
             </h1>
-            {/* <p className="mt-4 text-sm leading-7 text-slate-300 pb-6">
-              {currentCopy.hero.text}
-            </p> */}
-            <img
-              src={gymguyPic}
-              alt={getLocalized(promoSlides[0].title, language)}
-              className="h-120 w-full object-cover rounded-xl mt-4"
-            />
-            <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="mt-3 overflow-hidden rounded-[1.2rem] border border-white/10 bg-slate-950/60 shadow-[0_18px_60px_rgba(0,0,0,0.35)]">
+              <div className="relative aspect-[4/5] w-full">
+                <img
+                  src={gymguyPic}
+                  alt={getLocalized(promoSlides[0].title, language)}
+                  className="h-full w-full object-cover object-top"
+                />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,11,18,0.05)_0%,rgba(5,11,18,0.08)_45%,rgba(5,11,18,0.55)_100%)]" />
+                  {/* <div className="absolute left-3 top-3 rounded-full border border-white/15 bg-slate-950/55 px-2.5 py-1 text-[0.56rem] font-semibold uppercase tracking-[0.28em] text-[#bf2802] backdrop-blur-md">
+                    {currentCopy.hero.eyebrow}
+                  </div> */}
+              </div>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2.5">
               <button
                 onClick={() => navigate("/products")}
-                className="rounded-full bg-[#f2e01d] px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-lime-200"
+                className="rounded-full bg-[#bf2802] px-3 py-2.5 text-xs font-semibold text-slate-950 transition hover:bg-lime-200"
               >
                 {currentCopy.hero.ctaShop}
               </button>
@@ -1084,19 +1092,19 @@ function HomePage() {
                   setArticleSearch("");
                   navigate("/articles");
                 }}
-                className="rounded-full border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                className="rounded-full border border-white/15 bg-white/5 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-white/10"
               >
                 {currentCopy.hero.ctaArticles}
               </button>
             </div>
             <button
               onClick={() => navigate("/checkout")}
-              className="mt-3 inline-flex w-full items-center justify-center rounded-full border border-[#f2e01d]/20 bg-[#f2e01d]/10 px-4 py-3 text-sm font-semibold text-lime-100 transition hover:bg-[#f2e01d]/15"
+              className="mt-2 inline-flex w-full items-center justify-center rounded-full border border-[#bf2802]/20 bg-[#bf2802]/10 px-3 py-2.5 text-xs font-semibold text-lime-100 transition hover:bg-[#bf2802]/15"
             >
               {currentCopy.hero.ctaCheckout}
             </button>
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-2">
+          <div className="mt-3 grid grid-cols-3 gap-1.5">
             {[
               ["48h", "Delivery"],
               ["Paiement", "Cash"],
@@ -1104,26 +1112,26 @@ function HomePage() {
             ].map(([value, label]) => (
               <div
                 key={label}
-                className="rounded-[1.25rem] border border-white/10 bg-white/5 p-3 text-center"
+                className="rounded-[1.1rem] border border-white/10 bg-white/5 p-2.5 text-center"
               >
-                <div className="text-sm font-semibold text-white">{value}</div>
-                <div className="mt-1 text-[0.65rem] uppercase tracking-[0.3em] text-slate-400">
+                <div className="text-xs font-semibold text-white">{value}</div>
+                <div className="mt-1 text-[0.55rem] uppercase tracking-[0.25em] text-slate-400">
                   {label}
                 </div>
               </div>
             ))}
           </div>
-          <div className="mt-4 overflow-hidden rounded-[1.5rem] border border-white/10 bg-slate-950/40">
+          <div className="mt-3 overflow-hidden rounded-[1.25rem] border border-white/10 bg-slate-950/40">
             <img
               src={promoSlides[0].image}
               alt={getLocalized(promoSlides[0].title, language)}
-              className="h-48 w-full object-cover"
+              className="h-40 w-full object-cover"
             />
-            <div className="space-y-2 p-4">
-              <h2 className="text-lg font-semibold text-white">
+            <div className="space-y-1.5 p-3">
+              <h2 className="text-sm font-semibold text-white">
                 {getLocalized(promoSlides[0].title, language)}
               </h2>
-              <p className="text-sm leading-6 text-slate-300">
+              <p className="text-xs leading-5 text-slate-300">
                 {getLocalized(promoSlides[0].text, language)}
               </p>
             </div>
@@ -1138,7 +1146,7 @@ function HomePage() {
           transition={{ duration: 0.7 }}
           className={isRTL ? "max-w-2xl text-right" : "max-w-2xl"}
         >
-          <span className="inline-flex rounded-full border border-[#f2e01d]/20 bg-[#f2e01d]/10 px-4 py-2 text-sm font-medium text-lime-100 backdrop-blur-xl">
+          <span className="inline-flex rounded-full border border-[#bf2802]/20 bg-[#bf2802]/10 px-4 py-2 text-sm font-medium text-lime-100 backdrop-blur-xl">
             {currentCopy.hero.eyebrow}
           </span>
           <h1 className="mt-6 text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl lg:text-7xl">
@@ -1152,7 +1160,7 @@ function HomePage() {
           >
             <button
               onClick={() => navigate("/products")}
-              className="inline-flex items-center justify-center rounded-full bg-[#f2e01d] px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-lime-200 sm:flex-1 lg:flex-none"
+              className="inline-flex items-center justify-center rounded-full bg-[#bf2802] px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-lime-200 sm:flex-1 lg:flex-none"
             >
               {currentCopy.hero.ctaShop}
             </button>
@@ -1167,7 +1175,7 @@ function HomePage() {
             </button>
             <button
               onClick={() => navigate("/checkout")}
-              className="inline-flex items-center justify-center rounded-full border border-[#f2e01d]/20 bg-[#f2e01d]/10 px-6 py-3 text-sm font-semibold text-lime-100 transition hover:bg-[#f2e01d]/15 sm:flex-1 lg:flex-none"
+              className="inline-flex items-center justify-center rounded-full border border-[#bf2802]/20 bg-[#bf2802]/10 px-6 py-3 text-sm font-semibold text-lime-100 transition hover:bg-[#bf2802]/15 sm:flex-1 lg:flex-none"
             >
               {currentCopy.hero.ctaCheckout}
             </button>
@@ -1195,46 +1203,29 @@ function HomePage() {
           transition={{ duration: 0.8, delay: 0.1 }}
           className="relative"
         >
-          <div className="absolute -left-6 top-16 h-32 w-32 rounded-full bg-[#f2e01d]/20 blur-3xl" />
+          <div className="absolute -left-6 top-16 h-32 w-32 rounded-full bg-[#bf2802]/20 blur-3xl" />
           <div className="absolute -right-10 bottom-10 h-44 w-44 rounded-full bg-cyan-300/20 blur-3xl" />
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/8 p-4 shadow-[0_30px_120px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:p-5">
-            <div className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-slate-950/40">
+          <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/8 shadow-[0_30px_120px_rgba(0,0,0,0.45)] backdrop-blur-2xl">
+            <div className="relative min-h-[34rem] overflow-hidden">
               <img
-                src={promoSlides[0].image}
+                src={gymguyPic}
                 alt={getLocalized(promoSlides[0].title, language)}
-                className="h-56 w-full object-cover sm:h-72"
+                className="h-full w-full object-cover object-top"
               />
-              <div className="space-y-3 p-4 sm:p-5">
-                <p className="text-sm uppercase tracking-[0.35em] text-lime-100/70">
-                  {getLocalized(promoSlides[0].title, language)}
-                </p>
-                <h3 className="text-xl font-semibold text-white sm:text-2xl">
-                  {getLocalized(promoSlides[0].title, language)}
-                </h3>
-                <p className="text-sm leading-6 text-slate-200">
-                  {getLocalized(promoSlides[0].text, language)}
-                </p>
-              </div>
-            </div>
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              {heroProducts.map((product) => (
-                <div
-                  key={product.slug}
-                  className="rounded-[1.25rem] border border-white/10 bg-white/5 p-3"
-                >
-                  <img
-                    src={product.image}
-                    alt={getLocalized(product.name, language)}
-                    className="h-28 w-full rounded-[1rem] object-cover"
-                  />
-                  <div className="mt-3 text-sm font-semibold text-white">
-                    {getLocalized(product.name, language)}
-                  </div>
-                  <div className="mt-1 text-xs text-slate-300">
-                    {getLocalized(product.highlight, language)}
-                  </div>
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,11,18,0.1)_0%,rgba(5,11,18,0.28)_48%,rgba(5,11,18,0.82)_100%)]" />
+              <div className="absolute inset-x-0 bottom-0 space-y-4 p-6 sm:p-8">
+                <div className="inline-flex rounded-full border border-white/15 bg-slate-950/55 px-4 py-2 text-xs font-semibold uppercase tracking-[0.35em] text-[#bf2802] backdrop-blur-md">
+                  {currentCopy.hero.eyebrow}
                 </div>
-              ))}
+                <div className="max-w-md rounded-[1.5rem] border border-white/10 bg-slate-950/55 p-4 backdrop-blur-md">
+                  <p className="text-sm uppercase tracking-[0.35em] text-lime-100/70">
+                    {currentCopy.sections.benefits}
+                  </p>
+                  <p className="mt-3 text-sm leading-6 text-slate-200">
+                    {currentCopy.sections.benefitsText}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </motion.div>
@@ -1262,13 +1253,13 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-24">
         <SectionHeading
           eyebrow={currentCopy.sections.newArrivals}
           title={currentCopy.sections.newArrivalsTitle}
           description={currentCopy.sections.newArrivalsText}
         />
-        <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {newArrivalProducts.map((product) => (
             <div
               key={product.id}
@@ -1280,7 +1271,7 @@ function HomePage() {
                 className="h-32 w-full rounded-[1rem] object-cover sm:h-40"
               />
               <div className="mt-3 space-y-1">
-                <div className="text-[0.65rem] uppercase tracking-[0.3em] text-[#f2e01d]/80">
+                <div className="text-[0.65rem] uppercase tracking-[0.3em] text-[#bf2802]/80">
                   {getLocalized(product.badge, language)}
                 </div>
                 <h3 className="text-sm font-semibold text-white sm:text-base">
@@ -1295,13 +1286,13 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-24">
         <SectionHeading
           eyebrow={currentCopy.sections.bestSellers}
           title={currentCopy.sections.bestSellers}
           description={currentCopy.sections.catalog}
         />
-        <div className="mt-10 grid grid-cols-2 gap-4 md:gap-6 xl:grid-cols-4 lg:mt-14">
+        <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-2 md:gap-6 xl:grid-cols-4 lg:mt-14">
           {bestSellingProducts.map((product) => (
             <ProductCard
               key={product.id}
@@ -1313,7 +1304,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-20 lg:py-32">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-32">
         <SectionHeading
           eyebrow={currentCopy.sections.testimonials}
           title={currentCopy.sections.testimonialsTitle}
@@ -1325,24 +1316,24 @@ function HomePage() {
           {testimonials.map((testimonial) => (
             <div
               key={getLocalized(testimonial.name, language)}
-              className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.08] to-transparent p-8 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#f2e01d]/30 hover:bg-white/[0.12]"
+              className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.08] to-transparent p-8 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#bf2802]/30 hover:bg-white/[0.12]"
             >
               {/* Quote Icon - Adds visual interest */}
-              <div className="absolute top-6 right-8 text-4xl font-serif text-[#f2e01d]/20 group-hover:text-[#f2e01d]/40 transition-colors">
+              <div className="absolute right-8 top-6 text-4xl font-serif text-[#bf2802]/20 transition-colors group-hover:text-[#bf2802]/40">
                 ”
               </div>
 
               <div className="relative">
                 <div className="flex items-center gap-3">
                   {/* Star Badge - Refined styling */}
-                  <div className="flex items-center gap-1 rounded-full bg-[#f2e01d]/10 px-2.5 py-0.5 text-xs font-bold tracking-wide text-[#f2e01d] border border-[#f2e01d]/20">
+                  <div className="flex items-center gap-1 rounded-full border border-[#bf2802]/20 bg-[#bf2802]/10 px-2.5 py-0.5 text-xs font-bold tracking-wide text-[#bf2802]">
                     <span>{testimonial.rating}</span>
                     <span className="text-[10px]">★</span>
                   </div>
                 </div>
 
                 <blockquote className="mt-6">
-                  <p className="text-base leading-relaxed text-slate-300 italic group-hover:text-white transition-colors">
+                  <p className="text-base leading-relaxed italic text-slate-300 transition-colors group-hover:text-white">
                     “{getLocalized(testimonial.quote, language)}”
                   </p>
                 </blockquote>
@@ -1350,17 +1341,17 @@ function HomePage() {
 
               <div className="mt-8 flex items-center gap-4">
                 {/* Optional: Placeholder for an avatar if you add them later */}
-                <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#f2e01d] to-emerald-500 p-[1px]">
+                <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#bf2802] to-emerald-500 p-[1px]">
                   <div className="flex h-full w-full items-center justify-center rounded-full bg-[#08111f] text-xs font-bold text-white">
                     {getLocalized(testimonial.name, language).charAt(0)}
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-bold text-white tracking-wide">
+                  <h3 className="text-sm font-bold tracking-wide text-white">
                     {getLocalized(testimonial.name, language)}
                   </h3>
-                  <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+                  <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
                     {getLocalized(testimonial.role, language)}
                   </p>
                 </div>
@@ -1370,7 +1361,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-24">
         <SectionHeading
           eyebrow={currentCopy.sections.spotlight}
           title={currentCopy.sections.spotlightTitle}
@@ -1389,7 +1380,7 @@ function HomePage() {
               />
               <div className="flex flex-col justify-between gap-6 p-6 sm:p-8">
                 <div>
-                  <p className="text-xs uppercase tracking-[0.35em] text-[#f2e01d]/70">
+                  <p className="text-xs uppercase tracking-[0.35em] text-[#bf2802]/70">
                     {getLocalized(spotlightProducts[0].badge, language)}
                   </p>
                   <h3 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
@@ -1427,7 +1418,7 @@ function HomePage() {
                 </div>
                 <button
                   onClick={() => navigate("/products")}
-                  className="inline-flex w-full items-center justify-center rounded-full bg-[#f2e01d] px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-lime-200 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center rounded-full bg-[#bf2802] px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-lime-200 sm:w-auto"
                 >
                   {currentCopy.labels.viewProducts}
                 </button>
@@ -1447,7 +1438,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-24">
         <SectionHeading
           eyebrow={currentCopy.sections.articles}
           title={currentCopy.articlesPanel.title}
@@ -1461,7 +1452,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-20 lg:py-32">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-32">
         <SectionHeading
           eyebrow={currentCopy.sections.faq}
           title={currentCopy.sections.faqTitle}
@@ -1473,22 +1464,22 @@ function HomePage() {
           <div className="lg:sticky lg:top-24 h-fit space-y-6">
             <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-gradient-to-b from-white/5 to-transparent p-8 backdrop-blur-xl sm:p-10">
               {/* Decorative background glow */}
-              <div className="absolute -right-10 -top-10 h-32 w-32 bg-[#f2e01d]/10 blur-[50px]" />
+              <div className="absolute -right-10 -top-10 h-32 w-32 bg-[#bf2802]/10 blur-[50px]" />
 
-              <p className="text-xs font-bold uppercase tracking-[0.4em] text-[#f2e01d]">
+              <p className="text-xs font-bold uppercase tracking-[0.4em] text-[#bf2802]">
                 Buying guide
               </p>
               <h3 className="mt-6 text-3xl font-bold tracking-tight text-white xl:text-5xl">
                 Answers that help you{" "}
-                <span className="text-[#f2e01d]">buy faster</span>.
+                <span className="text-[#bf2802]">buy faster</span>.
               </h3>
               <p className="mt-6 text-base leading-relaxed text-slate-400">
                 {currentCopy.sections.faqText}
               </p>
 
               {/* Payment Highlight Box */}
-              <div className="mt-10 flex items-start gap-4 rounded-2xl border border-[#f2e01d]/20 bg-[#f2e01d]/5 p-5 transition-colors hover:bg-[#f2e01d]/10">
-                <div className="flex-shrink-0 text-[#f2e01d]">
+              <div className="mt-10 flex items-start gap-4 rounded-2xl border border-[#bf2802]/20 bg-[#bf2802]/5 p-5 transition-colors hover:bg-[#bf2802]/10">
+                <div className="flex-shrink-0 text-[#bf2802]">
                   {/* Simple Credit Card Icon SVG */}
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -1527,10 +1518,10 @@ function HomePage() {
                 <div className="flex items-start justify-between">
                   <div className="space-y-4">
                     <div className="flex items-center gap-3">
-                      <span className="text-xs font-mono text-[#f2e01d]/60">
+                      <span className="text-xs font-mono text-[#bf2802]/60">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <div className="h-px w-8 bg-white/10 group-hover:w-12 transition-all group-hover:bg-[#f2e01d]/50" />
+                      <div className="h-px w-8 bg-white/10 group-hover:w-12 transition-all group-hover:bg-[#bf2802]/50" />
                     </div>
                     <h3 className="text-xl font-bold text-white group-hover:text-lime-50 transition-colors">
                       {getLocalized(faq.question, language)}
@@ -1561,7 +1552,7 @@ function HomePage() {
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <button
                 onClick={() => navigate("/products")}
-                className="group relative flex items-center gap-2 overflow-hidden rounded-full bg-[#f2e01d] px-8 py-4 text-sm font-bold text-slate-950 transition-all hover:scale-105 hover:bg-[#f2e01d] active:scale-95"
+                className="group relative flex items-center gap-2 overflow-hidden rounded-full bg-[#bf2802] px-8 py-4 text-sm font-bold text-slate-950 transition-all hover:scale-105 hover:bg-[#bf2802] active:scale-95"
               >
                 {currentCopy.labels.viewProducts}
                 <span className="transition-transform group-hover:translate-x-1">
@@ -1578,7 +1569,7 @@ function HomePage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
@@ -1635,7 +1626,7 @@ function ProductsPage() {
   ].filter(Boolean);
 
   return (
-    <div className="mx-auto mt-12 max-w-7xl px-6 pb-24 pt-10 lg:px-8">
+    <div className="mx-auto mt-20 max-w-7xl px-6 pb-24 pt-10 lg:px-8">
       <SectionHeading
         eyebrow={currentCopy.sections.catalog}
         title={currentCopy.sections.catalog}
@@ -1649,7 +1640,7 @@ function ProductsPage() {
         className={`mt-10 w-full rounded-full border border-white/12 bg-white/8 px-4 py-3 text-sm text-white placeholder:text-slate-400 outline-none ${isRTL ? "text-right" : ""}`}
       />
       <div className="mt-6 space-y-5 rounded-[2rem] border border-white/10 bg-white/5 p-4 backdrop-blur-xl sm:p-5">
-        <div className="text-xs font-semibold uppercase tracking-[0.35em] text-[#f2e01d]/80">
+        <div className="text-xs font-semibold uppercase tracking-[0.35em] text-[#bf2802]/80">
           {currentCopy.filters.panelTitle}
         </div>
         <div>
@@ -1659,7 +1650,7 @@ function ProductsPage() {
           <div className="mt-3 flex flex-wrap gap-2">
             <button
               onClick={() => setActiveCategory("all")}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition ${activeCategory === "all" ? "bg-[#f2e01d] text-slate-950" : "border border-white/15 bg-white/5 text-white hover:bg-white/10"}`}
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition ${activeCategory === "all" ? "bg-[#bf2802] text-slate-950" : "border border-white/15 bg-white/5 text-white hover:bg-white/10"}`}
             >
               {currentCopy.filters.all}
             </button>
@@ -1667,7 +1658,7 @@ function ProductsPage() {
               <button
                 key={value}
                 onClick={() => setActiveCategory(value)}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${activeCategory === value ? "bg-[#f2e01d] text-slate-950" : "border border-white/15 bg-white/5 text-white hover:bg-white/10"}`}
+                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${activeCategory === value ? "bg-[#bf2802] text-slate-950" : "border border-white/15 bg-white/5 text-white hover:bg-white/10"}`}
               >
                 {getFilterLabel("category", value)}
               </button>
@@ -1681,7 +1672,7 @@ function ProductsPage() {
           <div className="mt-3 flex flex-wrap gap-2">
             <button
               onClick={() => setActiveGoal("all")}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition ${activeGoal === "all" ? "bg-[#f2e01d] text-slate-950" : "border border-white/15 bg-white/5 text-white hover:bg-white/10"}`}
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition ${activeGoal === "all" ? "bg-[#bf2802] text-slate-950" : "border border-white/15 bg-white/5 text-white hover:bg-white/10"}`}
             >
               {currentCopy.filters.all}
             </button>
@@ -1689,7 +1680,7 @@ function ProductsPage() {
               <button
                 key={value}
                 onClick={() => setActiveGoal(value)}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${activeGoal === value ? "bg-[#f2e01d] text-slate-950" : "border border-white/15 bg-white/5 text-white hover:bg-white/10"}`}
+                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${activeGoal === value ? "bg-[#bf2802] text-slate-950" : "border border-white/15 bg-white/5 text-white hover:bg-white/10"}`}
               >
                 {getFilterLabel("goal", value)}
               </button>
@@ -1738,7 +1729,7 @@ function ProductsPage() {
           </div>
         ) : null}
       </div>
-      <div className="mt-10 grid grid-cols-2 gap-4 md:gap-6">
+      <div className="mt-8 grid grid-cols-2 gap-3 md:gap-6">
         {filteredProducts.map((product) => (
           <ProductCard
             key={product.id}
@@ -1755,7 +1746,7 @@ function ProductsPage() {
 function ArticlesPage() {
   const { language, currentCopy, isRTL } = useStore();
   return (
-    <div className="mx-auto max-w-7xl px-6 pb-24 pt-10 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6 lg:px-8 lg:pb-24 lg:pt-10">
       <SectionHeading
         eyebrow={currentCopy.sections.articles}
         title={currentCopy.articlesPanel.title}
@@ -1784,7 +1775,7 @@ function ArticleDetailPage() {
     .filter(Boolean);
 
   return (
-    <div className="mx-auto max-w-5xl px-6 pb-24 pt-10 lg:px-8">
+    <div className="mx-auto max-w-5xl px-6 pb-24 pt-10 mt-20 lg:px-8">
       <button
         onClick={() => navigate("/articles")}
         className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
@@ -1874,7 +1865,7 @@ function CheckoutPage() {
           <p>{currentCopy.checkout.empty}</p>
           <button
             onClick={() => navigate("/products")}
-            className="mt-6 rounded-full bg-[#f2e01d] px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-lime-200"
+            className="mt-6 rounded-full bg-[#bf2802] px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-lime-200"
           >
             {currentCopy.labels.viewProducts}
           </button>
@@ -1965,12 +1956,12 @@ function CheckoutPage() {
           />
           <button
             type="submit"
-            className="mt-6 w-full rounded-full bg-[#f2e01d] px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-lime-200"
+            className="mt-6 w-full rounded-full bg-[#bf2802] px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-lime-200"
           >
             {currentCopy.checkout.confirm}
           </button>
           {submitted ? (
-            <div className="mt-5 rounded-[1.5rem] border border-[#f2e01d]/15 bg-[#f2e01d]/8 p-5 text-sm text-lime-100">
+            <div className="mt-5 rounded-[1.5rem] border border-[#bf2802]/15 bg-[#bf2802]/8 p-5 text-sm text-lime-100">
               {currentCopy.checkout.confirmed}
             </div>
           ) : null}
